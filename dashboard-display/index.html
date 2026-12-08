@@ -60,33 +60,5 @@
   };
   scheduleReload();
 </script>
-<!-- HERMAN-PRANK-START (temporary, plays only if loaded before EXPIRY, then the dashboard shows as usual) -->
-<style>
-  #hp { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; align-items:center; justify-content:flex-start;
-        background:#000 url("herman-bg.png") center/cover no-repeat; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color:#fff; }
-  #hp::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.35); }
-  #hp > * { position:relative; text-shadow:0 0.4vw 2vw rgba(0,0,0,0.85); text-align:center; }
-  #hp-title { margin-top:8vh; font-size:7vw; font-weight:800; letter-spacing:0.02em; }
-  #hp-count { margin-top:6vh; font-size:24vw; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
-  #hp-final { display:none; margin-top:10vh; font-size:11vw; font-weight:900; color:#ff2d2d; text-transform:none; animation:hpblink 0.8s steps(2,start) infinite; }
-  @keyframes hpblink { to { visibility:hidden; } }
-</style>
-<div id="hp"><div id="hp-title">Herman, attention please...</div><div id="hp-count">60</div><div id="hp-final">Close your laptop NOW</div></div>
-<script>
-  (function () {
-    const EXPIRY = 1796759940000;
-    if (Date.now() > EXPIRY) return;
-    const hp = document.getElementById('hp'), c = document.getElementById('hp-count'), f = document.getElementById('hp-final');
-    hp.style.display = 'flex';
-    const end = Date.now() + 60000;
-    const tick = () => {
-      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      c.textContent = left;
-      if (left === 0) { c.style.display = 'none'; f.style.display = 'block'; clearInterval(t); }
-    };
-    const t = setInterval(tick, 200); tick();
-  })();
-</script>
-<!-- HERMAN-PRANK-END -->
 </body>
 </html>
